@@ -67,18 +67,12 @@ public class AuthenticationController {
     @Operation(summary = "Login user")
     public ResponseEntity<AuthenticationResponse> login(@Valid @RequestBody UserLoginDTO loginDTO) {
         try {
-            // Try to authenticate with email or username
-            Authentication authentication;
-            try {
-                authentication = authenticationManager.authenticate(
-                        new UsernamePasswordAuthenticationToken(loginDTO.getEmailOrUsername(), loginDTO.getPassword())
-                );
-            } catch (BadCredentialsException e) {
-                // If first attempt fails, try with email
-                authentication = authenticationManager.authenticate(
-                        new UsernamePasswordAuthenticationToken(loginDTO.getEmailOrUsername(), loginDTO.getPassword())
-                );
-            }
+            // CustomUserDetailsService.loadUserByUsername already tries
+            // both username and email lookups, so a single authenticate() call is sufficient.
+            Authentication authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(
+                            loginDTO.getEmailOrUsername(), loginDTO.getPassword())
+            );
             
             SecurityContextHolder.getContext().setAuthentication(authentication);
             
