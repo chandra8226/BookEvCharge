@@ -83,6 +83,7 @@ public class WebSecurityConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
+                        .requestMatchers("/actuator/**").permitAll()
                         
                         // Station endpoints - public for reading
                         .requestMatchers(HttpMethod.GET, "/api/stations/**").permitAll()
