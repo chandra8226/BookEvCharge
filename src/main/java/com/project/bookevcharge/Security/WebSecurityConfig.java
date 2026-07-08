@@ -79,34 +79,37 @@ public class WebSecurityConfig {
                         sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(authorize -> authorize
+                        // NOTE: server.servlet.context-path=/api is already applied by the
+                        // servlet container, so Spring Security matchers must NOT include the
+                        // /api prefix (matchers run against the path AFTER context-path is stripped).
                         // Public endpoints
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/actuator/**").permitAll()
                         
                         // Station endpoints - public for reading
-                        .requestMatchers(HttpMethod.GET, "/api/stations/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/stations/**").permitAll()
                         
                         // Protected endpoints
-                        .requestMatchers(HttpMethod.POST, "/api/bookings/**").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/bookings/**").authenticated()
-                        .requestMatchers(HttpMethod.PUT, "/api/bookings/**").authenticated()
-                        .requestMatchers(HttpMethod.DELETE, "/api/bookings/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/bookings/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/bookings/**").authenticated()
+                        .requestMatchers(HttpMethod.PUT, "/bookings/**").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, "/bookings/**").authenticated()
                         
-                        .requestMatchers(HttpMethod.POST, "/api/payments/**").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/payments/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/payments/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/payments/**").authenticated()
                         
-                        .requestMatchers(HttpMethod.POST, "/api/reviews/**").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/reviews/**").authenticated()
-                        .requestMatchers(HttpMethod.PUT, "/api/reviews/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/reviews/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/reviews/**").authenticated()
+                        .requestMatchers(HttpMethod.PUT, "/reviews/**").authenticated()
                         
-                        .requestMatchers("/api/users/**").authenticated()
+                        .requestMatchers("/users/**").authenticated()
                         
                         // Admin endpoints
-                        .requestMatchers(HttpMethod.POST, "/api/stations/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/stations/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/stations/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/stations/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/stations/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/stations/**").hasRole("ADMIN")
                         
                         .anyRequest().authenticated()
                 )
