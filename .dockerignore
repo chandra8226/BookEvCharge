@@ -4,6 +4,5 @@ target
 .idea
 *.md
 .DS_Store
-.mvn/settings.xml
 src/test
 
