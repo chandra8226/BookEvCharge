@@ -5,14 +5,13 @@ FROM eclipse-temurin:17-jdk-alpine AS builder
 
 WORKDIR /app
 
-# Copy Maven wrapper and pom
-COPY mvnw pom.xml ./
 COPY .mvn .mvn
+COPY mvnw pom.xml ./
 
-# Download dependencies (layer caching)
+# Make Maven wrapper executable and download dependencies
 RUN chmod +x mvnw && ./mvnw dependency:go-offline -B
 
-# Copy source and build
+# Copy source code and build JAR
 COPY src src
 RUN ./mvnw clean package -DskipTests -B
 
